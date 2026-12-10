@@ -324,7 +324,7 @@ function nStamps(){return ALL.filter(s=>s.kind==="stamp").reduce((a,s)=>a+(s.n||
 function gotStamps(){return ALL.filter(s=>s.kind==="stamp"&&isDone(s)).reduce((a,s)=>a+(s.n||1),0)}
 function render(){
  const nx=nextS();
- $("days").innerHTML=P.days.map((d,di)=>`<div class="dayh"><h2>${esc(d.title)}</h2><span>${esc(d.sub||"")}</span></div>${d.note?`<p class="daynote">${esc(d.note)}</p>`:""}<ul class="stops">${d.stops.map(s=>{const i=ALL.indexOf(s);return`<li><button class="stop${isDone(s)?" done":""}${s===nx?" next":""}" type="button" data-i="${i}"><span class="ic" style="--h:${s.h||210}">${isDone(s)?"✓":icon(s)}</span><span class="t"><b>${esc(s.name)}${s.kind==="stamp"?`<span class="badge">${s.n>1?s.n+" sellos":"sello"}</span>`:""}</b><span class="m">${esc(s.line||s.kr)}</span></span><span class="r">${esc(s.t||"")}</span></button></li>`}).join("")}</ul>`).join("");
+ $("days").innerHTML=P.days.map((d,di)=>`<div class="dayh"><h2>${esc(d.title)}</h2><span>${esc(d.sub||"")}</span></div>${d.note?`<p class="daynote">${esc(d.note)}</p>`:""}<ul class="stops">${d.stops.map(s=>{const i=ALL.indexOf(s);return`<li><button class="stop${isDone(s)?" done":""}${s===nx?" next":""}" type="button" data-i="${i}"><span class="ic" style="--h:${s.h||210}${s.img&&!isDone(s)?`;background:center/cover url(${s.img})`:""}">${isDone(s)?"✓":s.img?"":icon(s)}</span><span class="t"><b>${esc(s.name)}${s.kind==="stamp"?`<span class="badge">${s.n>1?s.n+" sellos":"sello"}</span>`:""}</b><span class="m">${esc(s.line||s.kr)}</span></span><span class="r">${esc(s.t||"")}</span></button></li>`}).join("")}</ul>`).join("");
  const tot=P.progress==="stamps"?nStamps():ALL.filter(s=>s.kind!=="info"&&s.kind!=="hotel").length,done=P.progress==="stamps"?gotStamps():ALL.filter(s=>s.kind!=="info"&&s.kind!=="hotel"&&isDone(s)).length;
  document.querySelector(".progress").style.display=tot?"":"none";$("pTxt").textContent=P.progress==="stamps"?`${done} de ${tot} sellos`:`${done} de ${tot} paradas`;$("pBar").style.width=(tot?done/tot*100:0)+"%";
  if(nx){$("dockInfo").innerHTML=`Siguiente<b>${esc(nx.name)}</b>`;$("dockGo").href=kakao(nx)}else document.querySelector(".dock").hidden=true;
@@ -338,7 +338,7 @@ function renderSheet(){
  const s=ALL[cur],d=P.days[s.day];
  const kv=(s.kv||[]).map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join("");
  const lbl=s.kind==="stamp"?(isDone(s)?"✓ Sello conseguido":"Marcar sello conseguido"):(isDone(s)?"✓ Hecho":"Marcar como hecho");
- $("sheet").innerHTML=`<div class="hero g" style="--h:${s.h||210}"><span class="lb">${esc(s.name)}</span><button class="close" type="button" aria-label="Cerrar">✕</button></div>
+ $("sheet").innerHTML=`<div class="hero g" style="--h:${s.h||210}">${s.img?`<img src="${s.img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.5))"></span>`:""}<span class="lb" style="z-index:1">${esc(s.name)}</span><button class="close" type="button" aria-label="Cerrar">✕</button></div>
  <div class="body"><div class="wrap">
   <div class="stepn">${esc(d.title)}${s.t?" · "+esc(s.t):""}</div>
   <h2 id="shTitle">${esc(s.full||s.name)}</h2><p class="w">${esc(s.kr)}</p>
@@ -349,6 +349,7 @@ function renderSheet(){
   ${kv?`<div class="kv">${kv}</div>`:""}
   ${s.how?`<div class="tip"><b>Cómo llegar</b>${esc(s.how)}</div>`:""}
   ${s.tips?`<div class="tip"><b>Consejos</b><ul>${s.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
+  ${s.credit?`<p class="credit">${esc(s.credit)}</p>`:""}
   ${s.story?`<h3 class="st">La historia</h3>${s.story.text.map(p=>`<p class="tx">${esc(p)}</p>`).join("")}<div class="tip"><b>Consejo</b>${esc(s.story.tip)}</div>
   <h3 class="st">Tres preguntas</h3>${s.story.preguntas.map((q,qi)=>{const a=quiz[s.id+qi];return`<div class="q"><p>${esc(q.p)}</p><div class="opts">${q.o.map((t,oi)=>`<button class="opt${a!=null?(oi===q.r?" ok":oi===a?" ko":""):""}" type="button" data-q="${s.id}|${qi}|${oi}">${esc(t)}</button>`).join("")}</div>${a!=null?`<p class="qx"><b>${a===q.r?"¡Exacto!":"Casi."}</b> ${esc(q.x)}</p>`:""}</div>`}).join("")}`:""}
  </div></div>`;
