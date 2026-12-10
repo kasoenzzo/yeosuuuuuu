@@ -304,11 +304,15 @@ footer .cr{font-size:11px;margin-top:8px;color:var(--faint)}
 .days a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .days a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .sheet.open~.days{display:none}
+.days{overflow-x:auto;scrollbar-width:none}.days::-webkit-scrollbar{display:none}.days a{padding:8px 11px}
 .vtoast:not(.on){visibility:hidden}
 </style>
 <nav class="days" aria-label="Día">
- <a href="index.html?d=1">Jueves 10<small>Gongju → Yeosu</small></a>
- <a href="viernes.html" class="on" aria-current="page">Viernes 11<small>Yeosu → Busan</small></a>
+ <a href="index.html?d=1">Jue 10<small>Gongju → Yeosu</small></a>
+ <a href="viernes.html" class="on" aria-current="page">Vie 11<small>Yeosu → Busan</small></a>
+ <a href="sabado.html">Sáb 12<small>Busan</small></a>
+ <a href="gyeongju.html">13–14<small>Gyeongju</small></a>
+ <a href="seul.html">15–19<small>Seúl</small></a>
 </nav>
 
 <script src="leaflet/leaflet.js"></script>
