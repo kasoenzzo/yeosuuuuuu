@@ -302,15 +302,17 @@ footer .cr{font-size:11px;margin-top:8px;color:var(--faint)}
 .days a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .days a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .sheet.open~.days{display:none}
-.days{overflow-x:auto;scrollbar-width:none}.days::-webkit-scrollbar{display:none}.days a{padding:8px 11px}
+.days{overflow-x:auto;scrollbar-width:none}.days::-webkit-scrollbar{display:none}.days a{padding:8px 11px}.days .more{border:0;background:none;padding:8px 10px;border-radius:12px;font:700 15px Inter,-apple-system,sans-serif;color:var(--muted);cursor:pointer}.days .more:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.days a.past{display:none}.days.showpast a.past{display:block;opacity:.7}
 .vtoast:not(.on){visibility:hidden}
 </style>
 <nav class="days" aria-label="Día">
- <a href="index.html?d=1" class="on" aria-current="page">Jue 10<small>Gongju → Yeosu</small></a>
- <a href="viernes.html">Vie 11<small>Yeosu → Busan</small></a>
- <a href="sabado.html">Sáb 12<small>Busan</small></a>
- <a href="gyeongju.html">13–14<small>Gyeongju</small></a>
- <a href="seul.html">15–19<small>Seúl</small></a>
+ <button class="more" type="button" hidden aria-expanded="false">…</button>
+ <a href="index.html?d=1" data-end="2026-12-10" class="on" aria-current="page">Jue 10<small>Gongju → Yeosu</small></a>
+ <a href="viernes.html" data-end="2026-12-11">Vie 11<small>Yeosu → Busan</small></a>
+ <a href="sabado.html" data-end="2026-12-12">Sáb 12<small>Busan</small></a>
+ <a href="gyeongju.html" data-end="2026-12-14">13–14<small>Gyeongju</small></a>
+ <a href="seul.html" data-end="2026-12-19">15–19<small>Seúl</small></a>
+<script>(()=>{const n=document.currentScript.parentNode,b=n.querySelector(".more");let t;try{t=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul"}).format(new Date())}catch(e){t=new Date().toISOString().slice(0,10)}const p=[...n.querySelectorAll("a[data-end]")].filter(a=>a.dataset.end<t&&!a.classList.contains("on"));if(!p.length)return;p.forEach(a=>a.classList.add("past"));b.hidden=false;b.setAttribute("aria-label","Mostrar "+p.length+(p.length>1?" días pasados":" día pasado"));b.onclick=()=>{const o=n.classList.toggle("showpast");b.setAttribute("aria-expanded",o);b.textContent=o?"‹":"…"}})()</script>
 </nav>
 
 <script src="leaflet/leaflet.js"></script>
