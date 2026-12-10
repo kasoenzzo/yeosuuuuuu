@@ -277,6 +277,13 @@ footer .cr{font-size:11px;margin-top:8px;color:var(--faint)}
 </main>
 <div class="dock"><div class="in"><div class="info" id="dockInfo"></div><a class="btn kakao" id="dockGo" target="_blank" rel="noopener">Kakao Map</a></div></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"></div>
+<div class="player" id="player" aria-live="polite">
+ <div class="art" id="plArt" style="background:linear-gradient(155deg,hsl(var(--h) 55% 84%),hsl(var(--h) 45% 60%))"></div>
+ <div class="pt"><div class="pn" id="plName"></div><div class="ps" id="plSub"></div><div class="pb"><i id="plBar"></i></div></div>
+ <button class="pbtn sec sm" id="plBack" type="button" aria-label="Atrás 15 segundos">↺</button>
+ <button class="pbtn" id="plPlay" type="button" aria-label="Pausa">❚❚</button>
+ <button class="pbtn sec sm" id="plStop" type="button" aria-label="Cerrar">✕</button>
+</div>
 <div class="vtoast" id="toast" role="status"></div>
 <nav class="days" aria-label="Día">
  <button class="more" type="button" hidden aria-expanded="false">…</button>
@@ -302,7 +309,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let got=load(P.key,{});
+let got=load(P.key,{}),quiz=load(P.key+"-quiz",{});
+const A=new Audio();A.preload="none";const au={i:null};
+function plUi(){const p=$("player");if(au.i==null){p.classList.remove("show");return}p.classList.add("show");const s=ALL[au.i];$("plArt").style.setProperty("--h",s.h||210);$("plName").textContent=s.full||s.name;$("plSub").textContent=A.paused?"En pausa":"La historia";$("plBar").style.width=(A.duration?A.currentTime/A.duration*100:0)+"%";$("plPlay").textContent=A.paused?"▶︎":"❚❚";$("plPlay").setAttribute("aria-label",A.paused?"Reproducir":"Pausa");const b=document.querySelector(`[data-play="${au.i}"]`);if(b)b.textContent=`${A.paused?"▶︎ Escuchar":"❚❚ Pausar"} · ${s.min} min`}
+function play(i){if(au.i===i){A.paused?A.play().catch(()=>toast("No se ha podido reproducir")):A.pause();return}au.i=i;A.src=ALL[i].audio;A.play().catch(()=>toast("Sin conexión: el audio necesita haberse cargado antes"));plUi()}
+["play","pause","timeupdate","ended"].forEach(ev=>A.addEventListener(ev,plUi));
 const ALL=[];P.days.forEach((d,di)=>d.stops.forEach(s=>{s.day=di;ALL.push(s)}));
 const kakao=s=>`https://map.kakao.com/link/search/${encodeURIComponent(s.q||s.kr)}`;
 const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2000)};
@@ -331,13 +342,15 @@ function renderSheet(){
  <div class="body"><div class="wrap">
   <div class="stepn">${esc(d.title)}${s.t?" · "+esc(s.t):""}</div>
   <h2 id="shTitle">${esc(s.full||s.name)}</h2><p class="w">${esc(s.kr)}</p>
-  <div class="acts"><a class="btn kakao" href="${kakao(s)}" target="_blank" rel="noopener">Ver en Kakao Map</a></div>
+  <div class="acts">${s.audio?`<button class="btn primary" type="button" data-play="${cur}">${au.i===cur&&!A.paused?"❚❚ Pausar":"▶︎ Escuchar"} · ${s.min} min</button>`:""}<a class="btn kakao" href="${kakao(s)}" target="_blank" rel="noopener">Kakao Map</a></div>
   ${s.kind!=="info"?`<button class="btn seal ${isDone(s)?"on":"primary"}" type="button" data-seal="${s.id}">${lbl}</button>`:""}
   ${s.stamp?`<div class="stampbox"><b>Dónde está el sello</b>${esc(s.stamp)}</div>`:""}
   ${s.alert?`<div class="alert">${esc(s.alert)}</div>`:""}
   ${kv?`<div class="kv">${kv}</div>`:""}
   ${s.how?`<div class="tip"><b>Cómo llegar</b>${esc(s.how)}</div>`:""}
   ${s.tips?`<div class="tip"><b>Consejos</b><ul>${s.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
+  ${s.story?`<h3 class="st">La historia</h3>${s.story.text.map(p=>`<p class="tx">${esc(p)}</p>`).join("")}<div class="tip"><b>Consejo</b>${esc(s.story.tip)}</div>
+  <h3 class="st">Tres preguntas</h3>${s.story.preguntas.map((q,qi)=>{const a=quiz[s.id+qi];return`<div class="q"><p>${esc(q.p)}</p><div class="opts">${q.o.map((t,oi)=>`<button class="opt${a!=null?(oi===q.r?" ok":oi===a?" ko":""):""}" type="button" data-q="${s.id}|${qi}|${oi}">${esc(t)}</button>`).join("")}</div>${a!=null?`<p class="qx"><b>${a===q.r?"¡Exacto!":"Casi."}</b> ${esc(q.x)}</p>`:""}</div>`}).join("")}`:""}
  </div></div>`;
 }
 let map=null,pins=null;
@@ -350,7 +363,12 @@ function initMap(){const box=$("lmap");if(!ALL.some(s=>s.lat!=null)){$("mapsec")
  pins=L.layerGroup().addTo(map);drawPins();
  let pts=ALL.filter(s=>s.lat!=null&&!s.nofit).map(s=>[s.lat,s.lon]);if(!pts.length)pts=ALL.filter(s=>s.lat!=null).map(s=>[s.lat,s.lon]);map.fitBounds(L.latLngBounds(pts).pad(.12),{maxZoom:15});
  $("mapnext").textContent=P.mapnote||"";}
-document.addEventListener("click",e=>{const t=e.target.closest("[data-i],[data-seal],.close");if(!t)return;
+document.addEventListener("click",e=>{const t=e.target.closest("[data-i],[data-seal],[data-play],[data-q],.close,#plPlay,#plBack,#plStop");if(!t)return;
+ if(t.id==="plPlay"){if(au.i!=null)play(au.i);return}
+ if(t.id==="plBack"){A.currentTime=Math.max(0,A.currentTime-15);return}
+ if(t.id==="plStop"){A.pause();au.i=null;plUi();return}
+ if(t.dataset.play!=null){play(+t.dataset.play);return}
+ if(t.dataset.q){const[id,qi,oi]=t.dataset.q.split("|");if(quiz[id+qi]==null){quiz[id+qi]=+oi;store(P.key+"-quiz",quiz);renderSheet()}return}
  if(t.classList.contains("close")){closeSheet();return}
  if(t.dataset.i!=null){openSheet(+t.dataset.i);return}
  if(t.dataset.seal){const id=t.dataset.seal;if(got[id])delete got[id];else{got[id]=Date.now();const s=ALL.find(x=>x.id===id);toast(s.kind==="stamp"?"Sello guardado ✦":"Hecho")}store(P.key,got);render()}});
