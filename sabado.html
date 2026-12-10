@@ -245,7 +245,7 @@ footer .cr{font-size:11px;margin-top:8px;color:var(--faint)}
 .stampbox{margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.5;color:var(--ink)}
 .stampbox b{display:block;font-size:13px;color:var(--acc);margin-bottom:2px}
 
-.days .more{border:0;background:none;padding:8px 10px;border-radius:12px;font:700 15px Inter,-apple-system,sans-serif;color:var(--muted);cursor:pointer}.days .more:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.days a.past{display:none}.days.showpast a.past{display:block;opacity:.7}
+.days .more{border:0;background:none;padding:8px 10px;border-radius:12px;font:700 15px Inter,-apple-system,sans-serif;color:var(--muted);cursor:pointer}.days .more:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.days a.past{display:none}.days.showpast a.past{display:block;opacity:.7}.days a,.days .more{flex:none}
 .cover.g{background:linear-gradient(155deg,hsl(205 55% 84%),hsl(205 45% 63%) 55%,hsl(199 42% 40%))}
 </style>
 </head>
@@ -265,12 +265,11 @@ footer .cr{font-size:11px;margin-top:8px;color:var(--faint)}
 </header>
 <main class="wrap">
  <div class="progress"><span id="pTxt"></span><div class="bar"><i id="pBar"></i></div></div>
- <h2 class="sec">El mapa</h2>
+ <div id="mapsec"><h2 class="sec">El mapa</h2>
  <p class="sub">Toca un punto para abrir su ficha. Posiciones aproximadas: para ir, usad siempre Kakao Map.</p>
- <div class="map"><div id="lmap"><div class="nomap">Cargando el mapa…</div></div><div class="mapnext" id="mapnext"></div></div>
+ <div class="map"><div id="lmap"><div class="nomap">Cargando el mapa…</div></div><div class="mapnext" id="mapnext"></div></div></div>
  <div id="days"></div>
- <h2 class="sec">Para tener en cuenta</h2>
- <div class="tip"><b>Orden alternativo</b>Si preferís ver el atardecer en Haeundae, invertid las dos últimas paradas.</div><div class="tip"><b>Si os sobra el día</b>Gimhae queda a una hora en metro ligero desde Sasang y tiene 3 sellos (Museo Nacional, Daeseong-dong y tumba del rey Suro), si el viernes no os dio tiempo.</div>
+ <h2 class="sec">Para tener en cuenta</h2><div class="tip"><b>Orden alternativo</b>Si preferís ver el atardecer en Haeundae, invertid las dos últimas paradas.</div><div class="tip"><b>Si os sobra el día</b>Gimhae queda a una hora en metro ligero desde Sasang y tiene 3 sellos (Museo Nacional, Daeseong-dong y tumba del rey Suro), si el viernes no os dio tiempo.</div>
  <footer>
   <p>Con el estilo de EntreCalles, para vuestro viaje.</p>
   <p class="cr">T1: shop-t1.gg y Sisa Magazine (dic. 2025). Goal Studio: Visit Busan. Tiempo: KMA. Posiciones de los puntos aproximadas.</p>
@@ -284,9 +283,14 @@ footer .cr{font-size:11px;margin-top:8px;color:var(--faint)}
  <a href="index.html?d=1" data-end="2026-12-10">Jue 10<small>Gongju → Yeosu</small></a>
  <a href="viernes.html" data-end="2026-12-11">Vie 11<small>Yeosu → Busan</small></a>
  <a href="sabado.html" data-end="2026-12-12" class="on" aria-current="page">Sáb 12<small>Busan</small></a>
- <a href="gyeongju.html" data-end="2026-12-14">13–14<small>Gyeongju</small></a>
- <a href="seul.html" data-end="2026-12-19">15–19<small>Seúl</small></a>
-<script>(()=>{const n=document.currentScript.parentNode,b=n.querySelector(".more");let t;try{t=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul"}).format(new Date())}catch(e){t=new Date().toISOString().slice(0,10)}const p=[...n.querySelectorAll("a[data-end]")].filter(a=>a.dataset.end<t&&!a.classList.contains("on"));if(!p.length)return;p.forEach(a=>a.classList.add("past"));b.hidden=false;b.setAttribute("aria-label","Mostrar "+p.length+(p.length>1?" días pasados":" día pasado"));b.onclick=()=>{const o=n.classList.toggle("showpast");b.setAttribute("aria-expanded",o);b.textContent=o?"‹":"…"}})()</script>
+ <a href="domingo.html" data-end="2026-12-13">Dom 13<small>Gyeongju</small></a>
+ <a href="lunes.html" data-end="2026-12-14">Lun 14<small>Gyeongju → Seúl</small></a>
+ <a href="martes.html" data-end="2026-12-15">Mar 15<small>COEX y Gangnam</small></a>
+ <a href="miercoles.html" data-end="2026-12-16">Mié 16<small>Libre</small></a>
+ <a href="jueves17.html" data-end="2026-12-17">Jue 17<small>Hanbok</small></a>
+ <a href="viernes18.html" data-end="2026-12-18">Vie 18<small>Reserva</small></a>
+ <a href="sabado19.html" data-end="2026-12-19">Sáb 19<small>Vuelta</small></a>
+<script>(()=>{const n=document.currentScript.parentNode,b=n.querySelector(".more"),sc=()=>{const o=n.querySelector("a.on");if(o)n.scrollLeft=o.offsetLeft-(n.clientWidth-o.offsetWidth)/2};setTimeout(sc,0);let t;try{t=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul"}).format(new Date())}catch(e){t=new Date().toISOString().slice(0,10)}const p=[...n.querySelectorAll("a[data-end]")].filter(a=>a.dataset.end<t&&!a.classList.contains("on"));if(!p.length)return;p.forEach(a=>a.classList.add("past"));b.hidden=false;b.setAttribute("aria-label","Mostrar "+p.length+(p.length>1?" días pasados":" día pasado"));b.onclick=()=>{const o=n.classList.toggle("showpast");b.setAttribute("aria-expanded",o);b.textContent=o?"‹":"…";sc()}})()</script>
 </nav>
 <script src="leaflet/leaflet.js"></script>
 <script>
@@ -303,7 +307,7 @@ const ALL=[];P.days.forEach((d,di)=>d.stops.forEach(s=>{s.day=di;ALL.push(s)}));
 const kakao=s=>`https://map.kakao.com/link/search/${encodeURIComponent(s.q||s.kr)}`;
 const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2000)};
 const isDone=s=>!!got[s.id];
-const nextS=()=>ALL.find(s=>s.kind!=="info"&&!isDone(s))||ALL[ALL.length-1];
+const nextS=()=>ALL.find(s=>s.kind!=="info"&&!isDone(s))||ALL[ALL.length-1]||null;
 const icon=s=>s.kind==="stamp"?"✦"+(s.n>1?s.n:""):s.kind==="hotel"?"Z":s.kind==="train"?"🚆":s.kind==="air"?"✈︎":s.kind==="shop"?"T1":"•";
 function nStamps(){return ALL.filter(s=>s.kind==="stamp").reduce((a,s)=>a+(s.n||1),0)}
 function gotStamps(){return ALL.filter(s=>s.kind==="stamp"&&isDone(s)).reduce((a,s)=>a+(s.n||1),0)}
@@ -311,8 +315,8 @@ function render(){
  const nx=nextS();
  $("days").innerHTML=P.days.map((d,di)=>`<div class="dayh"><h2>${esc(d.title)}</h2><span>${esc(d.sub||"")}</span></div>${d.note?`<p class="daynote">${esc(d.note)}</p>`:""}<ul class="stops">${d.stops.map(s=>{const i=ALL.indexOf(s);return`<li><button class="stop${isDone(s)?" done":""}${s===nx?" next":""}" type="button" data-i="${i}"><span class="ic" style="--h:${s.h||210}">${isDone(s)?"✓":icon(s)}</span><span class="t"><b>${esc(s.name)}${s.kind==="stamp"?`<span class="badge">${s.n>1?s.n+" sellos":"sello"}</span>`:""}</b><span class="m">${esc(s.line||s.kr)}</span></span><span class="r">${esc(s.t||"")}</span></button></li>`}).join("")}</ul>`).join("");
  const tot=P.progress==="stamps"?nStamps():ALL.filter(s=>s.kind!=="info"&&s.kind!=="hotel").length,done=P.progress==="stamps"?gotStamps():ALL.filter(s=>s.kind!=="info"&&s.kind!=="hotel"&&isDone(s)).length;
- $("pTxt").textContent=P.progress==="stamps"?`${done} de ${tot} sellos`:`${done} de ${tot} paradas`;$("pBar").style.width=(tot?done/tot*100:0)+"%";
- $("dockInfo").innerHTML=`Siguiente<b>${esc(nx.name)}</b>`;$("dockGo").href=kakao(nx);
+ document.querySelector(".progress").style.display=tot?"":"none";$("pTxt").textContent=P.progress==="stamps"?`${done} de ${tot} sellos`:`${done} de ${tot} paradas`;$("pBar").style.width=(tot?done/tot*100:0)+"%";
+ if(nx){$("dockInfo").innerHTML=`Siguiente<b>${esc(nx.name)}</b>`;$("dockGo").href=kakao(nx)}else document.querySelector(".dock").hidden=true;
  if(window.L&&map)drawPins();
  if(cur!=null)renderSheet();
 }
@@ -338,13 +342,13 @@ function renderSheet(){
 }
 let map=null,pins=null;
 function drawPins(){pins.clearLayers();const nx=nextS();ALL.forEach((s,i)=>{if(s.lat==null)return;const dn=isDone(s);L.marker([s.lat,s.lon],{icon:L.divIcon({className:"",html:`<div class="pin${s.kind==="hotel"?" rest":""}${s.kind==="stamp"?" st":""}${dn?" done":""}${s===nx?" next":""}">${dn?"✓":icon(s)}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),title:s.name,keyboard:false}).on("click",()=>openSheet(i)).addTo(pins)})}
-function initMap(){const box=$("lmap");if(!window.L){box.innerHTML='<div class="nomap">No se ha podido cargar el mapa. Usad «Ver en Kakao Map» en cada parada.</div>';return}
+function initMap(){const box=$("lmap");if(!ALL.some(s=>s.lat!=null)){$("mapsec").hidden=true;return}if(!window.L){box.innerHTML='<div class="nomap">No se ha podido cargar el mapa. Usad «Ver en Kakao Map» en cada parada.</div>';return}
  box.innerHTML="";map=L.map(box,{zoomControl:false,scrollWheelZoom:false});L.control.zoom({position:"topright"}).addTo(map);
  map.attributionControl.setPrefix("");
  L.geoJSON(KR,{interactive:false,style:{color:"#c7ccd3",weight:1,fillColor:"#fbfbfd",fillOpacity:1}}).addTo(map);
  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© colaboradores de OpenStreetMap"}).addTo(map);
  pins=L.layerGroup().addTo(map);drawPins();
- const pts=ALL.filter(s=>s.lat!=null&&!s.nofit).map(s=>[s.lat,s.lon]);map.fitBounds(L.latLngBounds(pts).pad(.12));
+ let pts=ALL.filter(s=>s.lat!=null&&!s.nofit).map(s=>[s.lat,s.lon]);if(!pts.length)pts=ALL.filter(s=>s.lat!=null).map(s=>[s.lat,s.lon]);map.fitBounds(L.latLngBounds(pts).pad(.12),{maxZoom:15});
  $("mapnext").textContent=P.mapnote||"";}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-i],[data-seal],.close");if(!t)return;
  if(t.classList.contains("close")){closeSheet();return}
