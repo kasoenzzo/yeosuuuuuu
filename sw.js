@@ -1,4 +1,4 @@
-const C="ruta-corea-v6";
+const C="ruta-corea-v7";
 const FILES=["./","index.html","viernes.html","sabado.html","domingo.html","lunes.html","martes.html","miercoles.html","jueves17.html","viernes18.html","sabado19.html","leaflet/leaflet.js","leaflet/leaflet.css"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
