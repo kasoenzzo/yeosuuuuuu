@@ -363,7 +363,8 @@ function initMap(){const box=$("lmap");if(!ALL.some(s=>s.lat!=null)){$("mapsec")
  map.attributionControl.setPrefix("");
  const land=L.geoJSON(KR,{interactive:false,style:{color:"#c7ccd3",weight:1,fillColor:"#fbfbfd",fillOpacity:1}}).addTo(map);
  let noTiles=false;const fixLand=()=>{if(!noTiles)return;if(map.getZoom()>=11){if(map.hasLayer(land))map.removeLayer(land)}else if(!map.hasLayer(land))land.addTo(map)};
- L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© colaboradores de OpenStreetMap"}).on("tileerror",()=>{if(noTiles)return;noTiles=true;fixLand();const n=document.createElement("div");n.className="notiles";n.textContent="Sin callejero (sin conexión o vista previa): solo rutas y puntos. Para ir, Kakao Map.";box.appendChild(n)}).addTo(map);
+ let localOk=0;L.tileLayer("tiles/{z}/{x}/{y}.png",{minZoom:12,maxNativeZoom:16,maxZoom:18,zIndex:2,attribution:"© colaboradores de OpenStreetMap"}).on("tileload",()=>{localOk++}).addTo(map);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,zIndex:1}).on("tileerror",()=>{if(noTiles)return;noTiles=true;fixLand();setTimeout(()=>{if(localOk)return;const n=document.createElement("div");n.className="notiles";n.textContent="Sin callejero (sin conexión o vista previa): solo rutas y puntos. Para ir, Kakao Map.";box.appendChild(n)},3000)}).addTo(map);
  map.on("zoomend",fixLand);
  pins=L.layerGroup().addTo(map);drawPins();
  let pts=ALL.filter(s=>s.lat!=null&&!s.nofit).map(s=>[s.lat,s.lon]);if(!pts.length)pts=ALL.filter(s=>s.lat!=null).map(s=>[s.lat,s.lon]);map.fitBounds(L.latLngBounds(pts).pad(.12),{maxZoom:15});
