@@ -363,11 +363,10 @@ function drawPins(){pins.clearLayers();const nx=nextS();ALL.forEach((s,i)=>{if(s
 function initMap(){const box=$("lmap");if(!ALL.some(s=>s.lat!=null)){$("mapsec").hidden=true;return}if(!window.L){box.innerHTML='<div class="nomap">No se ha podido cargar el mapa. Usad «Ver en Kakao Map» en cada parada.</div>';return}
  box.innerHTML="";map=L.map(box,{zoomControl:false,scrollWheelZoom:false});L.control.zoom({position:"topright"}).addTo(map);
  map.attributionControl.setPrefix("");
- const land=L.geoJSON(KR,{interactive:false,style:{color:"#c7ccd3",weight:1,fillColor:"#fbfbfd",fillOpacity:1}}).addTo(map);
- let noTiles=false;const fixLand=()=>{if(!noTiles)return;if(map.getZoom()>=11){if(map.hasLayer(land))map.removeLayer(land)}else if(!map.hasLayer(land))land.addTo(map)};
+ map.createPane("land").style.zIndex=150;const land=L.geoJSON(KR,{pane:"land",interactive:false,style:{color:"#c7ccd3",weight:1,fillColor:"#fbfbfd",fillOpacity:1}}).addTo(map);
+ let noTiles=false;
  let localOk=0;L.tileLayer("tiles/{z}/{x}/{y}.png",{minZoom:12,maxNativeZoom:16,maxZoom:18,zIndex:2,attribution:"© colaboradores de OpenStreetMap"}).on("tileload",()=>{localOk++}).addTo(map);
- L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,zIndex:1}).on("tileerror",()=>{if(noTiles)return;noTiles=true;fixLand();setTimeout(()=>{if(localOk)return;const n=document.createElement("div");n.className="notiles";n.textContent="Sin callejero (sin conexión o vista previa): solo rutas y puntos. Para ir, Kakao Map.";box.appendChild(n)},3000)}).addTo(map);
- map.on("zoomend",fixLand);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,zIndex:1}).on("tileerror",()=>{if(noTiles)return;noTiles=true;setTimeout(()=>{if(localOk)return;const n=document.createElement("div");n.className="notiles";n.textContent="Sin callejero (sin conexión o vista previa): solo rutas y puntos. Para ir, Kakao Map.";box.appendChild(n)},3000)}).addTo(map);
  pins=L.layerGroup().addTo(map);drawPins();
  let pts=ALL.filter(s=>s.lat!=null&&!s.nofit).map(s=>[s.lat,s.lon]);if(!pts.length)pts=ALL.filter(s=>s.lat!=null).map(s=>[s.lat,s.lon]);map.fitBounds(L.latLngBounds(pts).pad(.12),{maxZoom:15});
  (P.route||[]).forEach(r=>{L.polyline(r.c,{color:"#fff",weight:r.m==="car"?8:7,opacity:.9,interactive:false}).addTo(map);L.polyline(r.c,{color:r.m==="car"?"#2f6fdb":"#e0533d",weight:r.m==="car"?4.5:4,opacity:.95,dashArray:r.m==="foot"?"1 8":null,lineCap:"round",interactive:false}).addTo(map)});
